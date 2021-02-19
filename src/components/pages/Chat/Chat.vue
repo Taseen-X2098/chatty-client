@@ -1,6 +1,6 @@
 <template>
   <ChatNav :chat="chat"/>
-  <ChatBox ref="chatBoxComponent" :shouldScrollOnUpdate="shouldScrollOnUpdate"/>
+  <ChatBox :shouldScrollOnUpdate="shouldScrollOnUpdate"/>
   <ChatBottomBar/>
 </template>
 
@@ -23,7 +23,6 @@ export default {
     const mate = inject('mate');
     const chatRoom = inject('chatRoom');
 
-    const chatBoxComponent = ref(null);
     const allMessages = inject('allMessages');
     const message = messageRef();
     const typing = ref(false);
@@ -52,7 +51,7 @@ export default {
     provide('setTyping', setTyping);
 
     return {
-       chat, mate, userId, typing, message, chatBoxComponent, shouldScrollOnUpdate
+       chat, mate, userId, typing, message, shouldScrollOnUpdate
     }
   }
 }

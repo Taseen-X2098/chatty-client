@@ -4,7 +4,9 @@
       <h5>Friend Requests</h5>
     </header>
     <RequestsView v-for="request in requests" :key="Math.random()+''+request.id" :user="request">
-      <RequestsButtons :user_id="user_id" #default="{ user_id }"/>
+      <template #default="props">
+        <RequestsButtons :user_id="props.user_id" />
+      </template>
     </RequestsView>
   </section>
 </template>
@@ -22,7 +24,11 @@ export default {
   name: 'Requests', 
   setup(){
     const requests = getFriendRequests();
+
     const clickHandler = (user_id, action) => {
+
+      console.log(user_id);
+
       requests.value.splice(requests.value.findIndex(({ id }) => id == user_id), 1)
       if(action == 'accept') {
         axios.post('/accept-request', { friend_id: user_id })
@@ -52,6 +58,7 @@ header{
 }
 
 .cont{
+  margin-left: 2px;
   padding-left: 10%;
   padding-right: 10%;
 }

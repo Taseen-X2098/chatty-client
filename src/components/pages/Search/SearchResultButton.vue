@@ -1,6 +1,6 @@
 <template>
   <button 
-    @click="data.clickHandler"
+    @click.prevent.capture="data.clickHandler"
     class="btn-small waves-effect search-result-btn z-depth-0"
     :class="data.color">
     <i class="material-icons"> {{ data.icon }} </i>
@@ -26,7 +26,6 @@ export default {
         return {
           clickHandler: () => {
             axios.post('/add-friend', { friend_id: id.value});
-
           },
           icon: 'add',
           color: 'blue'

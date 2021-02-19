@@ -9,27 +9,16 @@
 </template>
 
 <script>
-import { computed, inject } from 'vue'
+import { inject } from 'vue'
 import ChatHead from './ChatHead.vue'
 
 export default {
   components: { ChatHead },
+  props: {
+    heads: Array
+  },
   setup(){
     const allMessages = inject('allMessages');
-    const friends = inject('friends');
-
-    const heads = computed(() => {
-      return Object.keys(allMessages).map(val => {
-        const { name = '', profile_picture = '', friendship_id = 0 } = friends.value.find(friend => friend.id == +val);
-
-        return {
-          id: val,
-          name,
-          profile_picture,
-          chatRoom: friendship_id
-        }
-      });
-    });
 
     const getMessage = id => {
       const m = allMessages[id]
@@ -37,7 +26,7 @@ export default {
     }
 
     return {
-      heads, allMessages, getMessage
+     getMessage
     }
   }
 }

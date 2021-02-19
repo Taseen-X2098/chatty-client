@@ -10,7 +10,7 @@
           <a :href="`/profile/${user.id}`" class="black-text">
             <span class="card-title"> {{ user.name }} </span>
           </a>
-          <slot :user_id="user.id">
+          <slot :user_id="user.id" :chatRoom="chatRoom">
               
           </slot>
         </div>
@@ -22,7 +22,11 @@
 export default {
   name: 'RequestsView',
   props: {
-    user: Object
+    user: Object,
+    chatRoom: {
+      required: false,
+      type: Number
+    }
   }
 }
 </script>

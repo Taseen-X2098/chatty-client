@@ -1,10 +1,10 @@
 <template>
   <section>
     <div class="row">
-      <RequestsView v-for="friend in friends" :key="friend.id" :user="friend">
+      <RequestsView v-for="friend in friends" :key="friend.id" :user="friend" :chatRoom="friend.friendship_id">
         <template #default="props">
           <button 
-            @click="chat(props.user_id)"
+            @click="chat(props.user_id, props.chatRoom)"
             class="blue waves-effect waves-light btn z-depth-0">
             <i class="material-icons white-text">chat</i>
           </button>
@@ -17,6 +17,7 @@
 <script>
 import { inject, toRefs } from 'vue'
 import RequestsView from '../Requests/RequestsView.vue';
+
 export default {
   components: { RequestsView },
   name: 'Friends',

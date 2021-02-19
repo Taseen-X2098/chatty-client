@@ -15,7 +15,7 @@ export default {
   components: { SearchBar, SearchContent },
   name: 'Search',
   setup(){
-    const search_term = ref('u');
+    const search_term = ref('');
     const search_result = searchUsers(search_term.value);
     const search = () => search_result.value = searchUsers(search_term.value);
 

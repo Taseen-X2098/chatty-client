@@ -42,6 +42,8 @@ export default {
     const setCurrentPage = name => currentPage.value = name;
 
     const chat = (user_id, chatRoom) => {
+      console.log(user_id, chatRoom);
+
       currentPage.value = 'chats';
       personToChat.value = +user_id;
       chatRoomId.value = +chatRoom;
@@ -50,6 +52,7 @@ export default {
     provide('user', user);
     provide('userId', userId)
     provide('friends', friends);
+    provide('personToChat', personToChat);
 
     provide('chat', chat);
 

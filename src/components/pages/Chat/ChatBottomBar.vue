@@ -12,7 +12,7 @@
       </div>
       
       <div class="col s2 send">
-        <button class="btn white-text blue z-depth-0" @click="send">
+        <button class="btn white-text blue z-depth-0" @click="sendNow">
           <i class="material-icons">send</i>
         </button>
       </div>
@@ -26,9 +26,17 @@ export default {
   setup(){
     const send = inject('send');
     const message = inject('message');
+    const setCurrentHead = inject('setCurrentHead');
+    const personToChat = inject('personToChat');
+
+    const sendNow = () => {
+      console.log(personToChat.value);
+      setCurrentHead(personToChat.value);
+      send();
+    }
 
     return {
-      send, message
+      message, sendNow
     }
   }
 }
