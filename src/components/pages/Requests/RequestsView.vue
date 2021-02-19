@@ -1,0 +1,55 @@
+<template>
+  <div class="col s12">
+      <div class="card row">
+        <a :href="`/profile/${user.id}`" class="black-text">
+          <div class="card-image col s3">
+            <img :src="user.profile_picture">
+          </div>
+        </a>
+        <div class="card-content col s9">
+          <a :href="`/profile/${user.id}`" class="black-text">
+            <span class="card-title"> {{ user.name }} </span>
+          </a>
+          <slot :user_id="user.id">
+              
+          </slot>
+        </div>
+      </div>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'RequestsView',
+  props: {
+    user: Object
+  }
+}
+</script>
+
+<style lang="scss" scoped>
+  .card{
+    position: relative;
+    height: 100px;
+    border-radius: .3em;
+    .card-content {
+      padding: 5px;
+      .card-title {
+        font-size: 1.3rem;
+      }
+    }
+    .card-image{
+      margin-top: 5px;
+      height: 90px;
+      img {
+        border-radius: 50%;
+        height: 90px;
+        width: unset;
+      }
+    }
+    &:hover{
+      transition: .5s;
+      transform: scale(1.001);
+    }
+  }
+</style>
