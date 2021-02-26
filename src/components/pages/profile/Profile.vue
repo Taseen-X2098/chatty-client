@@ -3,9 +3,10 @@
 
     <div class="top center">
       <div class="image-container circle valign-wrapper">
-        <img :src="`http://localhost:8000/${user['profilePicture']}`" class="materialboxed circle">
+        <img :src="`http://localhost:8000/storage/profiles/${user['profilePicture']}`" class="materialboxed">
       </div>
         <h4 class="center">{{ user.name }}</h4>
+        <a class="waves-effect waves-light btn modal-trigger blue" href="#modal1">Change profile picture</a>
         <RequestButton/>
     </div>
 
@@ -19,6 +20,8 @@
         <FriendCard v-for="friend in user.friends" :key="Date.now()+friend.id" :friend="friend"/>
       </div>
     </div>
+
+    <ImageModal :id="'modal1'" :imageEndPoint="imageEndPoint" :defaultImageUrl="user.profilePicture"/>
   </section>
 </template>
 
@@ -26,17 +29,23 @@
 import { onMounted, provide } from 'vue';
 import RequestButton from './RequestButton.vue';
 import FriendCard from './FriendCard.vue';
+import ImageModal from '../../ui/ImageModal.vue';
+
 export default {
   name: 'Profile',
-  components: { RequestButton, FriendCard },
+  components: { RequestButton, FriendCard, ImageModal },
   props: {
     user: Object
   },
   setup(props) {
     provide('profile', props.user);
-    onMounted(() => 
-      window.M.Materialbox.init(document.querySelectorAll('.materialboxed'))
-    )
+    onMounted(() => window.M.Materialbox.init(document.querySelectorAll('.materialboxed')))
+
+    const imageEndPoint = '/add-profile-picture';
+
+    return {
+      imageEndPoint
+    }
   }
 }
 </script>
@@ -57,7 +66,7 @@ div.top, div.friends{
   padding-top: 15px;
 }
 
-div.top button{
+div.top button, a.modal-trigger{
   width: 100%;
   span{
     line-height: inherit;
@@ -68,6 +77,9 @@ div.top button{
 
 .image-container{
   margin-left: calc((100% - 300px) / 2);
+  overflow: hidden;
+  height: 300px;
+  background: #f0f0f0;
   img, &{
     max-width: 300px;
   }

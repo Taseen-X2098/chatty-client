@@ -1,6 +1,6 @@
 <template>
   <nav class="navbar-fixed nav-wrapper blue lighten-3 z-depth-0">
-    <a class="sidenav-trigger left" @click="chat(0)">
+    <a class="left" @click="chat(0)">
       <i class="material-icons">keyboard_arrow_left</i>
     </a>
   </nav>
@@ -24,6 +24,7 @@ export default {
   }
 
   a{
+    margin-left: 15px;
     cursor: pointer;
     i{
       line-height: 45px;    

@@ -17,8 +17,10 @@
 <script>
 import axios from 'axios';
 import { provide, ref, toRefs } from 'vue';
+
 import getEcho from './composables/getEcho';
 import getUser from './composables/getUser';
+
 import Sidebar from './components/ui/Sidebar.vue';
 import Navbar from './components/ui/Navbar.vue';
 import Profile from './components/pages/profile/Profile.vue';

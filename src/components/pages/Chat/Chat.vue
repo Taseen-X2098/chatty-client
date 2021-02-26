@@ -2,18 +2,20 @@
   <ChatNav :chat="chat"/>
   <ChatBox :shouldScrollOnUpdate="shouldScrollOnUpdate"/>
   <ChatBottomBar/>
+  <ImageModal :id="'modal2'" :imageEndPoint="imageEndPoint" :optFunction="optFunction"/>
 </template>
 
 <script>
-import { ref, inject, provide } from 'vue'
+import { ref, inject, provide, computed } from 'vue'
 import messageRef from '@/composables/messageRef';
 import { addMessage, send, addSocketId, errMsg, whisper } from '@/composables/chatCallbacks';
 import ChatNav from './ChatNav.vue'
 import ChatBottomBar from './ChatBottomBar.vue'
 import ChatBox from './ChatBox.vue'
+import ImageModal from '../../ui/ImageModal.vue';
 
 export default {
-  components: { ChatNav, ChatBottomBar, ChatBox },
+  components: { ChatNav, ChatBottomBar, ChatBox, ImageModal },
   setup(){
     const axios = inject('axios');
 
@@ -22,6 +24,13 @@ export default {
     const chat = inject('chat');
     const mate = inject('mate');
     const chatRoom = inject('chatRoom');
+
+    const imageEndPoint = computed(() => {
+      return {
+        url: '/chat-image',
+        reciever_id: mate.value
+      };
+    });
 
     const allMessages = inject('allMessages');
     const message = messageRef();
@@ -33,11 +42,13 @@ export default {
       Echo.private(`chatroom.${chatRoom.value}`)
         .on('pusher:subscription_succeeded', () => addSocketId(axios, Echo))
         .on("pusher:subscription_error", errMsg)
-        .listen('.chat', ({ sender_id, reciever_id, type, message }) => {
-          shouldScrollOnUpdate.value = false;
-          addMessage(allMessages, sender_id, reciever_id, type, message, userId.value)
-        })
+        .listen('.chat', () => shouldScrollOnUpdate.value = false)
         .listenForWhisper('typing', setTyping);
+    }
+
+    const optFunction = (src, modal) => {
+      addMessage(allMessages, userId.value, mate.value, 'image', src);
+      modal.close()
     }
 
     provide('send', () => {
@@ -51,7 +62,8 @@ export default {
     provide('setTyping', setTyping);
 
     return {
-       chat, mate, userId, typing, message, shouldScrollOnUpdate
+       chat, mate, userId, typing, message, shouldScrollOnUpdate,
+       imageEndPoint, optFunction
     }
   }
 }

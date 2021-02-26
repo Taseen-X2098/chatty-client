@@ -10,13 +10,8 @@ export const addMessage = (messages, sender_id, reciever_id, type, content, real
 
   if(reciever_id == real_user_id) {
     messages[sender_id] ??= [];
-
-    console.log(messages[sender_id]);
-
     messages[sender_id].push([sender_id, type, content]);
-
-    console.log(messages[sender_id]);
-  }else{
+  }else {
     messages[reciever_id] ??= [];
     messages[reciever_id].push([sender_id, type, content]);
   }

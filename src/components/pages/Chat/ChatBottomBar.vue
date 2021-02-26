@@ -1,8 +1,9 @@
 <template>
   <div class="bottom-bar blue">
     <div class="row">
+      
       <div class="col s2">
-        <button class="btn white-text blue z-depth-0">
+        <button class="btn white-text blue z-depth-0 modal-trigger" data-target="modal2">
           <i class="material-icons">image</i>
         </button>
       </div>
@@ -51,7 +52,7 @@ export default {
   height: 80px; 
 
   button{
-    margin-top: 10px;
+    margin-top: 15px;
     margin-left: calc((100% - 40px) / 2);
     height: 50px;
     width: 50px;

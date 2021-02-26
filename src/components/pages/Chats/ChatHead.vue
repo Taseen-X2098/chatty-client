@@ -1,11 +1,13 @@
 <template>
   <div class="col s12 panel-col">
     <div class="panel row" @click="chatNow(head.id, head.chatRoom)">
+
       <a :href="`http://localhost:8000/profile/${head.id}`" target="_blank" class="col s2">
-        <div class="image-container">
-          <img :src="`http://localhost:8000/${head.profile_picture}`" class="circle responsive-img">
+        <div class="image-container circle valign-wrapper">
+          <img :src="`http://localhost:8000/storage/profiles/${head.profile_picture}`" class="responsive-img">
         </div>
       </a>
+      
       <div class="content col s10">
         <h5> {{ head.name }} </h5>
         <p class="truncate black-text"> {{ text }} </p>
@@ -26,6 +28,7 @@ export default {
     const userId = inject('userId');
     const text = ref('');
     const { message } = toRefs(props)
+    const friends = inject('friends');
 
     const chat = inject('chat')
     const setCurrentHead = inject('setCurrentHead');
@@ -33,7 +36,12 @@ export default {
     if(message.value[1] == 'text') {
       text.value = message.value[2]
     }else if(message.value[1] == 'image') {
-      let user = (message.value[0] == userId) ? 'You' : message.value[0]
+      let user;
+      if(message.value[0] == userId.value){
+        user = 'You';
+      }else{
+        user = friends.value.find(friend => friend.id == message.value[0]).name;
+      }
       text.value = `${user} sent an image`
     }
 
@@ -59,6 +67,10 @@ export default {
   max-height: 65px;
   cursor: pointer;
   .image-container{
+    overflow: hidden;
+    height: 65px;
+    width: 65px;
+    background: #f0f0f0;
     img{
       max-height: 65px;
     }

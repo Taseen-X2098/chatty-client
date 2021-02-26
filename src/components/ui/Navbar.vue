@@ -1,6 +1,6 @@
 <template>
   <nav class="nav-wrapper blue">
-    <a href="#" class="brand-logo center">Logo</a>
+    <a href="#" class="brand-logo center">Chatty</a>
   </nav>
 </template>
 

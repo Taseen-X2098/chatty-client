@@ -7,7 +7,10 @@
       borderRadius: '.5em',
       ...messageStyle
     }">
-      <span class="message">{{ message[2] }} &nbsp;</span>
+      <span class="message" v-if="type == 'text'">{{ message[2] }} &nbsp;</span>
+      <div class="chat-img-container valign-wrapper" v-else-if="type == 'image'">
+        <img class="chat-img" :src="(message[2].startsWith('blob')) ? message[2] :`http://localhost:8000/storage/images/${message[2]}`">
+      </div>
   </div>
 </template>
 
@@ -20,6 +23,7 @@ export default {
   setup(props){
     const userId = inject('userId');
     const message = toRef(props, 'message');
+    const type = message.value[1];
     const color = ref('');
     const align = ref('');
     const messageStyle = ref({});
@@ -35,7 +39,7 @@ export default {
     }
 
     return {
-      color, align, messageStyle
+      color, align, messageStyle, type
     }
   }
 }
@@ -48,5 +52,12 @@ export default {
 }
 .message{
   width: 80%;
+}
+.chat-img-container{
+  min-height: 400px;
+}
+.chat-img{
+  width: 80%;
+  margin-left: 10%;
 }
 </style>

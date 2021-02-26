@@ -2,8 +2,8 @@
   <div class="col s12">
       <div class="card row">
         <a :href="`/profile/${user.id}`" class="black-text">
-          <div class="card-image col s3">
-            <img :src="user.profile_picture">
+          <div class="card-image col s3 valign-wrapper">
+            <img :src="`storage/profiles/${user.profile_picture}`">
           </div>
         </a>
         <div class="card-content col s9">
@@ -45,15 +45,16 @@ export default {
     .card-image{
       margin-top: 5px;
       height: 90px;
+      overflow: hidden;
+      height: 90px;
+      width: 90px;
+      background: #f0f0f0;
+      border-radius: 50%;
+      margin-left: 10px;
+      padding: 0;
       img {
-        border-radius: 50%;
-        height: 90px;
-        width: unset;
+        width: 90px;
       }
-    }
-    &:hover{
-      transition: .5s;
-      transform: scale(1.001);
     }
   }
 </style>
