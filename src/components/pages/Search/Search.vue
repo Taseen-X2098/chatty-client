@@ -16,8 +16,11 @@ export default {
   name: 'Search',
   setup(){
     const search_term = ref('');
-    const search_result = searchUsers(search_term.value);
-    const search = () => search_result.value = searchUsers(search_term.value);
+    const search_result = ref([]);
+    
+    const search = async() => {
+      search_result.value = await searchUsers(search_term.value);
+    };
 
     provide('search_term', search_term);
     provide('search_result', search_result);

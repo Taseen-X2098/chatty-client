@@ -2,9 +2,9 @@
   <div class="col s12 panel-col">
     <div class="panel row" @click="chatNow(head.id, head.chatRoom)">
 
-      <a :href="`http://localhost:8000/profile/${head.id}`" target="_blank" class="col s2">
+      <a :href="`/profile/${head.id}`" target="_blank" class="col s2">
         <div class="image-container circle valign-wrapper">
-          <img :src="`http://localhost:8000/storage/profiles/${head.profile_picture}`" class="responsive-img">
+          <img :src="`/storage/profiles/${head.profile_picture}`" class="responsive-img">
         </div>
       </a>
       

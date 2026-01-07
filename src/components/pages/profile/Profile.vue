@@ -3,7 +3,7 @@
 
     <div class="top center">
       <div class="image-container circle valign-wrapper">
-        <img :src="`http://localhost:8000/storage/profiles/${user['profilePicture']}`" class="materialboxed">
+        <img :src="`/storage/profiles/${user['profilePicture']}`" class="materialboxed">
       </div>
         <h4 class="center">{{ user.name }}</h4>
         <a class="waves-effect waves-light btn modal-trigger blue" href="#modal1">Change profile picture</a>

@@ -8,7 +8,7 @@
 </template>
 
 <script>
-import { ref, inject, toRefs, provide, computed, watch } from 'vue'
+import { ref, inject, toRefs, provide, computed, watch, watchEffect } from 'vue'
 import getMessages from '@/composables/getMessages';
 import { addMessage, addSocketId } from '@/composables/chatCallbacks';
 import Chat from '../Chat/Chat.vue';
@@ -36,16 +36,24 @@ export default {
 
     const heads = computed(() => {
       return Object.keys(allMessages).map(val => {
-        const { name = '', profile_picture = '', friendship_id = 0 } = friends.value.find(friend => friend.id == +val);
+        try{
+          const { name = '', profile_picture = '', friendship_id = 0 } = friends.value.find(friend => friend.id == +val);
 
-        return {
-          id: val,
-          name,
-          profile_picture,
-          chatRoom: friendship_id
+          return {
+            id: val,
+            name,
+            profile_picture,
+            chatRoom: friendship_id
+          }
+        }catch(_){
+          return {};
         }
-      });
+      }).filter(item => item.id !== undefined);
     });
+
+    // setInterval(() => {
+    //   console.log(heads);
+    // }, 10000)
 
     watch(friends, () => {
       friends.value.forEach(friend => {

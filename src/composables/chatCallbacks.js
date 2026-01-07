@@ -22,7 +22,7 @@ export const addMessage = (messages, sender_id, reciever_id, type, content, real
 export const send = (messages, message, { userId, to,  axios }) => {
   addMessage(messages, userId, to, message.type, message.content)
 
-  axios.post('http://localhost:8000/chat', { 
+  axios.post('/chat', { 
     reciever_id: to,
     type: message.type,
     message: message.content

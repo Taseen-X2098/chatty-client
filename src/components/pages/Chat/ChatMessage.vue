@@ -9,7 +9,7 @@
     }">
       <span class="message" v-if="type == 'text'">{{ message[2] }} &nbsp;</span>
       <div class="chat-img-container valign-wrapper" v-else-if="type == 'image'">
-        <img class="chat-img" :src="(message[2].startsWith('blob')) ? message[2] :`http://localhost:8000/storage/images/${message[2]}`">
+        <img class="chat-img" :src="(message[2].startsWith('blob')) ? message[2] :`/storage/images/${message[2]}`">
       </div>
   </div>
 </template>

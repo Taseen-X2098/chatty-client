@@ -9,7 +9,7 @@
       </a>
 
       <div class="img-container valign-wrapper" :style="{ borderRadius }">
-        <img ref="img" :src="`http://localhost:8000/storage/profiles/${defaultImageUrl}`" class="img-responsive">
+        <img ref="img" :src="`/storage/profiles/${defaultImageUrl}`" class="img-responsive">
       </div>
 
       <form method="post" enctype="multipart/form-data">
@@ -88,6 +88,7 @@ export default {
       if(fileInput.value.files.length == 0) return false;
 
       if((typeof props.imageEndPoint) == 'object') {
+        
         fileData.append('reciever_id', props.imageEndPoint.reciever_id)
         props.optFunction(img.value.src, window.M.Modal.getInstance(document.querySelectorAll('.modal')[1]));
 

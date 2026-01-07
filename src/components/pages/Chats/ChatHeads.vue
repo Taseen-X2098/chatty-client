@@ -21,8 +21,12 @@ export default {
     const allMessages = inject('allMessages');
 
     const getMessage = id => {
-      const m = allMessages[id]
-      return m[m.length - 1]
+      try{
+        const m = allMessages[id];
+        return m[m.length - 1]
+      }catch(_){
+        return {}
+      }
     }
 
     return {
